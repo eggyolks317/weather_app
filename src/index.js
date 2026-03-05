@@ -2,6 +2,7 @@ import "./styles.css";
 import "normalize.css";
 import "./elements.js";
 import {
+  createCurrentData,
   createDateElement,
   createInfoElement,
   createRow,
@@ -13,6 +14,8 @@ const location_input = document.querySelector("#location");
 const content = document.querySelector("#content");
 const lcoation_info = document.querySelector("#location_info");
 const error_msg = document.querySelector("#error_msg");
+const description = document.querySelector("#description");
+const currentForecast = document.querySelector("#currentForecast");
 location_input.addEventListener("keydown", (e) => showData(e));
 
 //return today's data
@@ -46,11 +49,22 @@ async function showData(e) {
     const data_json = await getData(location);
     if (data_json) {
       const days = data_json.days;
+      description.textContent = data_json.description;
       emptyContainer(content);
       days.slice(1, 8).forEach((data) => {
         content.appendChild(createRow(data));
       });
-      lcoation_info.textContent = `Current Location: ${data_json.resolvedAddress}`;
+
+      //edit location info
+      emptyContainer(lcoation_info);
+      let head = document.createElement("h2");
+      head.textContent = "Current Location:";
+      let loc_info = document.createElement("h2");
+      loc_info.textContent = data_json.resolvedAddress;
+      loc_info.style.color = "cadetblue";
+      lcoation_info.appendChild(head);
+      lcoation_info.appendChild(loc_info);
+      currentForecast.appendChild(createCurrentData(data_json));
     }
   }
 }

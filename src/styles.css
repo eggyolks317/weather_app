@@ -6,12 +6,19 @@
   font-style: normal;
 }
 
+html {
+  font-family: "Google Sans", sans-serif;
+}
+
 body {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-family: "Google Sans", sans-serif;
+}
+
+div {
+  text-align: center;
 }
 form {
   align-items: center;
@@ -20,10 +27,31 @@ form {
 }
 input {
   font-family: "Google Sans";
+  padding: 10px;
+  border: 1px solid cadetblue;
+  border-radius: 5px;
+}
+
+input:focus {
+  background-color: rgb(208, 225, 225);
+  outline: none;
+  border-color: rgb(21, 143, 137);
 }
 
 input::placeholder {
   font-style: italic;
+}
+
+table {
+  table-layout: fixed;
+  margin: 10px auto;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 10px;
+  text-align: center;
 }
 
 .grid {
@@ -38,4 +66,38 @@ input::placeholder {
   color: red;
   font-style: italic;
   font-size: small;
+}
+
+#description {
+  font-style: italic;
+  color: cadetblue;
+}
+
+#current_temp {
+  grid-area: 1/1/-1/2;
+  align-self: center;
+  justify-self: center;
+  font-size: xx-large;
+  color: cadetblue;
+}
+
+#currentForecastContent {
+  grid-template: repeat(3, 1fr) / repeat(2, 1fr);
+  column-gap: 30px;
+  row-gap: 10px;
+}
+
+#currentForecastContent > div {
+  text-align: left;
+}
+#futureForecast,
+#currentForecast {
+  justify-content: center;
+  align-items: center;
+}
+
+#location_info {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
 }

@@ -17,21 +17,26 @@
       />
       <div id="error_msg"></div>
     </form>
-    <h2 id="location_info">Current Location:</h2>
-    <h3>Current Forecast</h3>
-    <h3>Future Forecast</h3>
-    <table>
-      <thead>
-        <tr>
-          <th>Date</th>
-          <th>Avg Temp</th>
-          <th>Max Temp</th>
-          <th>Min Temp</th>
-          <th>Feels Like</th>
-          <th>Condition</th>
-        </tr>
-      </thead>
-      <tbody id="content"></tbody>
-    </table>
+    <div id="location_info"><h2>Current Location:</h2></div>
+
+    <div id="currentForecast"><h3>Current Forecast</h3></div>
+
+    <div class="flex" id="futureForecast">
+      <h3>Future Forecast</h3>
+      <div id="description"></div>
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Avg Temp</th>
+            <th>Max Temp</th>
+            <th>Min Temp</th>
+            <th>Feels Like</th>
+            <th>Condition</th>
+          </tr>
+        </thead>
+        <tbody id="content"></tbody>
+      </table>
+    </div>
   </body>
 </html>
