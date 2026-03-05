@@ -26,10 +26,16 @@ input::placeholder {
   font-style: italic;
 }
 
-#content {
-  flex-direction: row;
+.grid {
+  display: grid;
 }
 .flex {
   display: flex;
   flex-direction: column;
+}
+
+#error_msg {
+  color: red;
+  font-style: italic;
+  font-size: small;
 }
