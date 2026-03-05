@@ -23,7 +23,7 @@ async function getData(location, date = "") {
       `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}/${date}?key=S4CJURFRNZP4NHSAPP63TH3S3&unitGroup=metric`,
     );
     if (!data.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
+      throw new Error(`HTTP error! status: ${data.status}`);
     }
     const data_json = await data.json();
     console.log(data_json);
