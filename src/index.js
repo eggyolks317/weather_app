@@ -48,6 +48,7 @@ async function showData(e) {
     }
     const data_json = await getData(location);
     if (data_json) {
+      //future forecast info
       const days = data_json.days;
       description.textContent = data_json.description;
       emptyContainer(content);
@@ -64,6 +65,9 @@ async function showData(e) {
       loc_info.style.color = "cadetblue";
       lcoation_info.appendChild(head);
       lcoation_info.appendChild(loc_info);
+
+      //currentForecast info
+      emptyContainer(currentForecast);
       currentForecast.appendChild(createCurrentData(data_json));
     }
   }
