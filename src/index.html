@@ -7,9 +7,10 @@
   </head>
   <body>
     <h1>Weather app</h1>
+    <div id="location_info"><h2>Current Location:</h2></div>
     <form class="flex">
-      <label for="location">Search Location</label>
       <input
+        aria-label="Search Location"
         type="text"
         name="location"
         id="location"
@@ -17,7 +18,7 @@
       />
       <div id="error_msg"></div>
     </form>
-    <div id="location_info"><h2>Current Location:</h2></div>
+
     <h3>Current Forecast</h3>
     <div id="currentForecast"></div>
 
